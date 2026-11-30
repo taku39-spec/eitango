@@ -343,6 +343,9 @@ const state = Object.assign(
     testMode: "seq", testMix: true, testPos: 0 },    // testPos: 「続きから」で次に出す単語の位置
   load("eitango-settings", {})
 );
+// もうない範囲名が保存されていたら外す（何も残らなければ「すべて」に戻す）
+state.cats = (Array.isArray(state.cats) ? state.cats : []).filter(c => CATS.includes(c));
+if (!state.cats.length) state.cats = CATS.slice();
 let marks = load("eitango-marks", {});     // id -> "ok" | "ng"
 let records = load("eitango-records", []); // 確認テストの記録
 let order = WORDS.map((_, i) => i);
