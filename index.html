@@ -28,7 +28,7 @@ header{padding:16px;max-width:960px;margin:0 auto}
 h1{font-size:1.4rem;margin:0 0 4px}
 .lead{color:var(--sub);font-size:.9rem;margin:0}
 /* 英単語・文法の切り替えタブ（grammar.html と同じ） */
-.tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:10px 0 12px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 12px}
 .tab{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 8px;border:2px solid var(--line);
   border-radius:14px;background:var(--card);color:var(--ink);text-decoration:none;text-align:center}
 .tab b{font-size:1.25rem}
@@ -140,7 +140,6 @@ button.primary{background:var(--accent);border-color:var(--accent);color:#fff;fo
   <nav class="tabs">
     <a class="tab on" href="index.html" aria-current="page"><b>英単語</b><span>単語の意味を覚える</span></a>
     <a class="tab" href="grammar.html"><b>文法</b><span>文法の形と例文を覚える</span></a>
-    <a class="tab" href="prep.html"><b>前置詞</b><span>前置詞の意味を覚える</span></a>
   </nav>
   <p class="lead">英語か日本語を隠して、思い出す練習をしよう。隠れたところをタップすると答えが出ます。</p>
 </header>
@@ -306,6 +305,22 @@ const RAW = {
 ["about","約、ぐらい、およそ"],["again","再び。もう一度、さらに"],["almost","ほとんど、ほぼ"],["alone","一人で、～だけで"],
 ["anyway","いずれにしても、とにかく"],["even","～でさえ。さらに"],["far","遠くに。はるかに"],["often","しばしば"],
 ["quite","非常に、とても"],["really","本当に"],["still","まだ、依然として"],["usually","ふつうは、いつもは"],["well","良く、上手く"]],
+// 前置詞（家庭教師の指導で使う。意味の後ろに短い使い方の例。足すときは最後に足す＝番号がずれない）
+"前置詞":[
+["for","～のために（for you＝あなたのために）。～の間（for two hours＝2時間）"],
+["from","～から（from Japan＝日本から）"],
+["by","～によって（by him＝彼によって）。～のそばに。（乗り物）で（by bus）"],
+["in","～の中に。（月・年・季節）に（in May）"],["on","～の上に（くっついて）。（曜日・日付）に（on Sunday）"],
+["at","（せまい場所）で。（時刻）に（at 7:00）"],["to","～へ、～まで（go to school）"],
+["with","～といっしょに。～を使って"],["of","～の（a friend of mine）"],
+["about","～について"],["under","～の下に"],
+["over","～の上に（はなれて）。～をこえて"],["near","～の近くに"],
+["into","～の中へ"],["after","～のあとで"],
+["before","～の前に"],["during","（ある期間）の間に"],
+["until","～までずっと"],["between","（2つ）の間に"],
+["among","（3つ以上）の間に"],["around","～のまわりに"],
+["without","～なしで"],["like","～のように"],
+["behind","～のうしろに"],["through","～を通って"]],
 "曜日":[
 ["Monday","月曜日","マンデー"],["Tuesday","火曜日","チューズデー"],["Wednesday","水曜日","ウェンズデー"],["Thursday","木曜日","サースデー"],
 ["Friday","金曜日","フライデー"],["Saturday","土曜日","サタデー"],["Sunday","日曜日","サンデー"]],
