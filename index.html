@@ -28,7 +28,7 @@ header{padding:16px;max-width:960px;margin:0 auto}
 h1{font-size:1.4rem;margin:0 0 4px}
 .lead{color:var(--sub);font-size:.9rem;margin:0}
 /* 英単語・文法の切り替えタブ（grammar.html と同じ） */
-.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 12px}
+.tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:10px 0 12px}
 .tab{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 8px;border:2px solid var(--line);
   border-radius:14px;background:var(--card);color:var(--ink);text-decoration:none;text-align:center}
 .tab b{font-size:1.25rem}
@@ -140,6 +140,7 @@ button.primary{background:var(--accent);border-color:var(--accent);color:#fff;fo
   <nav class="tabs">
     <a class="tab on" href="index.html" aria-current="page"><b>英単語</b><span>単語の意味を覚える</span></a>
     <a class="tab" href="grammar.html"><b>文法</b><span>文法の形と例文を覚える</span></a>
+    <a class="tab" href="prep.html"><b>前置詞</b><span>前置詞の意味を覚える</span></a>
   </nav>
   <p class="lead">英語か日本語を隠して、思い出す練習をしよう。隠れたところをタップすると答えが出ます。</p>
 </header>
@@ -320,7 +321,8 @@ const RAW = {
 ["many","多くの、たくさんの（数えられるもの）"],["a lot of","たくさんの、多くの"],
 ["visit","を訪問する、訪れる"],["they","彼らは、彼女らは、それらは"],
 ["be made from","～から作られる（材料が元の形をとどめないとき。例：ワインはぶどうから）"],["be made of","～でできている（材料が見てわかるとき。例：机は木で）"],
-["during","～の間に、～の間じゅう"],["ask","をたずねる、質問する。（人）に頼む"],["taught","teach（教える）の過去形・過去分詞"]]
+["during","～の間に、～の間じゅう"],["ask","をたずねる、質問する。（人）に頼む"],["taught","teach（教える）の過去形・過去分詞"],
+["bought","buy（買う）の過去形・過去分詞"],["brought","bring（持って来る、連れて来る）の過去形・過去分詞"],["be interested in","～に興味がある"]]
 };
 
 const WORDS = [];

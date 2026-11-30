@@ -1,0 +1,738 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>中学英語れんしゅう｜前置詞</title>
+<style>
+:root{
+  --bg:#f6f4ef; --card:#ffffff; --ink:#1f2328; --sub:#6b6f76; --line:#e3dfd6;
+  --accent:#2f6fde; --accent-soft:#e6eefc; --cover:#d9dde4; --cover-ink:#7a808a;
+  --ok:#1f8a4c; --ok-soft:#e3f4ea; --ng:#c2410c; --ng-soft:#fdebe1;
+  /* 設定の行ごとの色 */
+  --g-hide:#2f6fde; --g-cat:#0e7f86; --g-only:#a8660b; --g-view:#7647c9; --on-ink:#ffffff;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#16181c; --card:#1f2228; --ink:#eceef1; --sub:#9aa0a9; --line:#30343c;
+    --accent:#6ea0ff; --accent-soft:#22304a; --cover:#3a3f48; --cover-ink:#a3a9b3;
+    --ok:#4cc27d; --ok-soft:#1c3327; --ng:#f08a5d; --ng-soft:#3a251c;
+    --g-hide:#6ea0ff; --g-cat:#3cc6bd; --g-only:#e5aa45; --g-view:#ad8cf2; --on-ink:#14161a;
+  }
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Hiragino Sans","Yu Gothic UI","Meiryo",system-ui,sans-serif;line-height:1.5}
+header{padding:16px;max-width:960px;margin:0 auto}
+h1{font-size:1.4rem;margin:0 0 4px}
+.lead{color:var(--sub);font-size:.9rem;margin:0}
+/* 英単語・文法の切り替えタブ（grammar.html と同じ） */
+.tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:10px 0 12px}
+.tab{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 8px;border:2px solid var(--line);
+  border-radius:14px;background:var(--card);color:var(--ink);text-decoration:none;text-align:center}
+.tab b{font-size:1.25rem}
+.tab span{font-size:.8rem;color:var(--sub)}
+.tab:hover{border-color:var(--accent)}
+.tab.on{background:var(--accent);border-color:var(--accent);color:var(--on-ink);cursor:default}
+.tab.on span{color:inherit;opacity:.85}
+main{max-width:960px;margin:0 auto;padding:0 16px 48px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}
+.label{font-size:.85rem;color:var(--sub);min-width:4.5em}
+button,.chip,select{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);
+  border-radius:999px;padding:7px 14px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+.chip.on,button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+.count{font-size:.85rem;color:var(--sub);margin-left:auto}
+.row[data-group=hide]{--c:var(--g-hide)}
+.row[data-group=cat]{--c:var(--g-cat)}
+.row[data-group=only]{--c:var(--g-only)}
+.row[data-group=view]{--c:var(--g-view)}
+.row[data-group] > .label{color:var(--c);font-weight:700}
+.row[data-group] .chip:hover{border-color:var(--c)}
+.row[data-group] .chip.on{background:var(--c);border-color:var(--c);color:var(--on-ink)}
+/* 確認テストの準備は「表示」と同じ紫にそろえる */
+#testsetup{border-color:var(--g-view)}
+#testsetup .label{color:var(--g-view);font-weight:700}
+#testsetup .chip:hover,#testsetup button:hover{border-color:var(--g-view)}
+#testsetup .chip.on,#testsetup .primary{background:var(--g-view);border-color:var(--g-view);color:var(--on-ink)}
+#testsetup input[type=checkbox]{accent-color:var(--g-view)}
+#seqno{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 12px}
+#seqno:focus{outline:2px solid var(--g-view);border-color:var(--g-view)}
+.ngmsg{color:var(--ng)}
+.badge{display:inline-block;font-size:.75rem;font-weight:700;color:#fff;background:var(--ng);
+  border-radius:6px;padding:2px 7px;white-space:nowrap}
+
+/* 一覧 */
+.list{display:grid;gap:8px}
+.item{display:grid;grid-template-columns:3.4em 1fr 1.6fr auto;gap:10px;align-items:center;
+  background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.no{font-size:1.1rem;font-weight:700;color:var(--sub);text-align:center;line-height:1.2}
+.no small{display:block;font-size:.65rem;font-weight:400}
+.en{font-size:1.25rem;font-weight:700;letter-spacing:.01em}
+.ja{font-size:1rem}
+.yomi{display:block;font-size:.8rem;color:var(--sub);font-weight:400}
+.cell{border-radius:8px;padding:4px 8px;min-height:2.2em;display:flex;flex-direction:column;justify-content:center}
+.hidden{background:var(--cover);color:transparent;cursor:pointer;user-select:none;position:relative}
+.hidden *{visibility:hidden}
+.enline{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.say{padding:3px 9px;font-size:.9rem;line-height:1.2}
+.hidden::after{content:"タップで答え";position:absolute;inset:0;display:flex;align-items:center;
+  justify-content:center;color:var(--cover-ink);font-size:.8rem}
+.marks{display:flex;gap:4px}
+.mk{padding:5px 10px;font-size:.8rem}
+.mk.ok.on{background:var(--ok);border-color:var(--ok)}
+.mk.ng.on{background:var(--ng);border-color:var(--ng)}
+.item.isok{background:var(--ok-soft)}
+.item.isng{background:var(--ng-soft)}
+
+/* カード・テスト */
+.cardwrap{display:flex;flex-direction:column;align-items:center;gap:14px}
+.bigcard{width:100%;max-width:720px;min-height:320px;background:var(--card);border:1px solid var(--line);
+  border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:28px 20px;text-align:center;gap:18px}
+.progress{color:var(--sub);font-size:.9rem}
+.q{font-size:clamp(2rem,7vw,3.6rem);font-weight:700;word-break:break-word}
+.q.jaq{font-size:clamp(1.4rem,5vw,2.4rem)}
+.a{font-size:clamp(1.3rem,4.5vw,2.2rem);min-height:1.6em;color:var(--accent);word-break:break-word}
+.a.cover{background:var(--cover);color:transparent;border-radius:10px;min-width:60%;cursor:pointer}
+.a .yomi{font-size:1rem}
+.cardbtns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.cardbtns button{padding:10px 18px;font-size:1rem}
+.judge{padding:12px 34px !important;font-size:1.3rem !important;font-weight:700;color:#fff}
+.judge.ok{background:var(--ok);border-color:var(--ok)}
+.judge.ng{background:var(--ng);border-color:var(--ng)}
+.hint{font-size:.8rem;color:var(--sub)}
+.empty{text-align:center;color:var(--sub);padding:30px}
+.score{font-size:clamp(2.4rem,8vw,4rem);font-weight:700}
+.wronglist{text-align:left;margin:0;padding-left:1.2em}
+
+/* 記録 */
+.rec{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px}
+.rechead{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
+.recdate{font-weight:700}
+.recmeta{color:var(--sub);font-size:.85rem}
+.recscore{margin-left:auto;font-weight:700;font-size:1.1rem}
+.bar{height:6px;background:var(--line);border-radius:99px;margin:8px 0;overflow:hidden}
+.bar span{display:block;height:100%;background:var(--ok)}
+.recwrong{font-size:.9rem}
+.recwrong b{margin-right:4px}
+.recbtns{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.recbtns button{padding:5px 12px;font-size:.85rem}
+.del{color:var(--ng)}
+.stats{display:flex;flex-wrap:wrap;gap:18px}
+.stats div{font-size:.85rem;color:var(--sub)}
+.stats b{display:block;font-size:1.4rem;color:var(--ink)}
+.msg{font-size:.85rem;color:var(--ok)}
+
+@media (max-width:560px){
+  .item{grid-template-columns:2.8em 1fr 1fr}
+  .marks{grid-column:1 / -1;justify-content:flex-end}
+  .label{min-width:100%}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>中学英語れんしゅう</h1>
+  <nav class="tabs">
+    <a class="tab" href="index.html"><b>英単語</b><span>単語の意味を覚える</span></a>
+    <a class="tab" href="grammar.html"><b>文法</b><span>文法の形と例文を覚える</span></a>
+    <a class="tab on" href="prep.html" aria-current="page"><b>前置詞</b><span>前置詞の意味を覚える</span></a>
+  </nav>
+  <p class="lead">英語か日本語を隠して、思い出す練習をしよう。隠れたところをタップすると答えが出ます。</p>
+</header>
+<main>
+  <section class="panel">
+    <div class="row" data-group="hide"><span class="label">かくす</span>
+      <button class="chip" data-hide="en">英語をかくす</button>
+      <button class="chip" data-hide="ja">日本語をかくす</button>
+    </div>
+    <div class="row" data-group="cat"><span class="label">はんい</span><span id="cats" class="row" style="margin:0"></span></div>
+    <div class="row" data-group="only"><span class="label">しぼる</span>
+      <button class="chip" data-only="all">ぜんぶ</button>
+      <button class="chip" data-only="ng">「まだ」だけ</button>
+      <button class="chip" data-only="notok">「覚えた」以外</button>
+      <button class="chip" data-only="pick" id="onlypick"></button>
+    </div>
+    <div class="row" data-group="view"><span class="label">表示</span>
+      <button class="chip" data-view="list">一覧</button>
+      <button class="chip" data-view="card">1問ずつ</button>
+      <button class="chip" data-view="test">確認テスト</button>
+      <button class="chip" data-view="records">テスト記録</button>
+      <span class="count" id="count"></span>
+    </div>
+    <div class="row" id="ordertools"><span class="label">順番</span>
+      <button id="shuffle">シャッフル</button>
+      <button id="order">元の順番</button>
+    </div>
+    <div class="row" id="listtools"><span class="label">一覧</span>
+      <button id="showall">答えを全部見せる</button>
+      <button id="hideall">全部かくす</button>
+      <button id="resetmarks">印をリセット</button>
+    </div>
+  </section>
+
+  <section id="listview" class="list"></section>
+
+  <section id="cardview" class="cardwrap" hidden>
+    <div class="bigcard">
+      <div class="progress" id="prog"></div>
+      <div class="q" id="q"></div>
+      <div class="a cover" id="a"></div>
+    </div>
+    <div class="cardbtns">
+      <button id="prev">← 前へ</button>
+      <button id="reveal">答えを見る</button>
+      <button id="speak" class="say-big">🔊 発音</button>
+      <button id="markng" class="mk ng">まだ</button>
+      <button id="markok" class="mk ok">覚えた</button>
+      <button id="next">次へ →</button>
+    </div>
+    <div class="hint">キーボード：スペース＝答え ／ ←→＝前・次 ／ 1＝まだ ／ 2＝覚えた ／ S＝発音</div>
+  </section>
+
+  <section id="testview" hidden>
+    <div id="testsetup" class="panel">
+      <p style="margin-top:0">上の「かくす」「はんい」「しぼる」で選んだ単語から出題します。</p>
+      <div class="row"><span class="label">出題のしかた</span>
+        <button class="chip" data-tmode="seq">続きから（順番どおり）</button>
+        <button class="chip" data-tmode="rand">ランダム</button>
+      </div>
+      <div class="row" id="seqtools"><span class="label"></span>
+        <label><input type="checkbox" id="testmix"> この回の中では順番をまぜる</label>
+        <button id="seqreset">最初からにする</button>
+      </div>
+      <div class="row" id="seqjumptools"><span class="label">番号から</span>
+        <input type="number" id="seqno" min="1" inputmode="numeric" placeholder="番号" style="width:6em">
+        <button id="seqjump">この番号から</button>
+        <span class="hint" id="seqnohint"></span>
+      </div>
+      <div class="row"><span class="label">問題数</span>
+        <select id="testnum">
+          <option value="5">5問</option><option value="10" selected>10問</option>
+          <option value="15">15問</option><option value="20">20問</option>
+          <option value="30">30問</option><option value="all">全部</option>
+        </select>
+        <button class="primary" id="teststart">テスト開始</button>
+      </div>
+      <div class="hint" id="testinfo"></div>
+    </div>
+    <div id="testrun" class="cardwrap" hidden>
+      <div class="bigcard">
+        <div class="progress" id="tprog"></div>
+        <div class="q" id="tq"></div>
+        <div class="a cover" id="ta"></div>
+      </div>
+      <div class="cardbtns">
+        <button id="treveal">答えを見る</button>
+        <button id="tspeak" class="say-big">🔊 発音</button>
+        <button id="tng" class="judge ng">×</button>
+        <button id="tok" class="judge ok">○</button>
+      </div>
+      <div class="cardbtns"><button id="tback">1問もどる</button><button id="tquit">テストをやめる</button></div>
+      <div class="hint">キーボード：スペース＝答え ／ 1またはX＝× ／ 2またはO＝○ ／ Backspace＝1問もどる ／ S＝発音</div>
+    </div>
+    <div id="testdone" class="cardwrap" hidden>
+      <div class="bigcard">
+        <div class="progress" id="dmeta"></div>
+        <div class="score" id="dscore"></div>
+        <div id="dwrong" style="width:100%;max-width:520px"></div>
+      </div>
+      <div class="cardbtns">
+        <button class="primary" id="tsave">記録する</button>
+        <button id="treview">記録して復習する</button>
+        <button id="tdiscard">記録しないで終わる</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="recview" hidden>
+    <div class="panel">
+      <div class="stats" id="stats"></div>
+      <div class="row" style="margin-top:12px">
+        <button id="practiceallwrong">これまでの×を全部練習</button>
+        <button id="exportrec">記録をファイルに書き出す</button>
+        <button id="importrec">ファイルから読み込む</button>
+        <input type="file" id="importfile" accept=".json,application/json" hidden>
+        <span class="msg" id="recmsg"></span>
+      </div>
+      <div class="hint">記録はこのパソコンのこのブラウザにだけ保存されます。ブラウザのデータを消すと記録も消えるので、ときどき書き出しておいてください。</div>
+    </div>
+    <div id="reclist"></div>
+  </section>
+</main>
+
+<script>
+// 前置詞（家庭教師の指導で使う。意味の後ろに短い使い方の例）
+const RAW = {
+"今日やった":[
+["for","～のために（for you＝あなたのために）。～の間（for two hours＝2時間）"],
+["from","～から（from Japan＝日本から）"],
+["by","～によって（by him＝彼によって）。～のそばに。（乗り物）で（by bus）"]],
+"中学でよく出る前置詞":[
+["in","～の中に。（月・年・季節）に（in May）"],["on","～の上に（くっついて）。（曜日・日付）に（on Sunday）"],
+["at","（せまい場所）で。（時刻）に（at 7:00）"],["to","～へ、～まで（go to school）"],
+["with","～といっしょに。～を使って"],["of","～の（a friend of mine）"],
+["about","～について"],["under","～の下に"],
+["over","～の上に（はなれて）。～をこえて"],["near","～の近くに"],
+["into","～の中へ"],["after","～のあとで"],
+["before","～の前に"],["during","（ある期間）の間に"],
+["until","～までずっと"],["between","（2つ）の間に"],
+["among","（3つ以上）の間に"],["around","～のまわりに"],
+["without","～なしで"],["like","～のように"],
+["behind","～のうしろに"],["through","～を通って"]]
+};
+const WORDS = [];
+for (const [cat, list] of Object.entries(RAW)) {
+  for (const [en, ja, yomi] of list) WORDS.push({ id: cat + ":" + en, cat, en, ja, yomi: yomi || "" });
+}
+const BY_ID = Object.fromEntries(WORDS.map(w => [w.id, w]));
+const IDX = Object.fromEntries(WORDS.map((w, i) => [w.id, i]));
+for (const w of WORDS) w.no = RAW[w.cat].findIndex(r => r[0] === w.en) + 1;   // 範囲の中で何番目か
+const CATS = Object.keys(RAW);
+
+function load(key, fallback){ try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch(e){ return fallback; } }
+function save(key, val){ try { localStorage.setItem(key, JSON.stringify(val)); } catch(e){} }
+
+const state = Object.assign(
+  { hide: "en", cats: CATS.slice(), only: "all", view: "list", shuffled: false,
+    pickIds: [], pickWrong: [], pickLabel: "",       // 復習用にしぼり込んだ単語
+    testMode: "seq", testMix: true, testPos: 0 },    // testPos: 「続きから」で次に出す単語の位置
+  load("zenchishi-settings", {})
+);
+let marks = load("zenchishi-marks", {});     // id -> "ok" | "ng"
+let records = load("zenchishi-records", []); // 確認テストの記録
+let order = WORDS.map((_, i) => i);
+let revealed = new Set();
+let cardIndex = 0, cardShown = false;
+let test = null;                           // 実施中のテスト
+
+function current(){
+  const pick = new Set(state.pickIds);
+  return order.map(i => WORDS[i]).filter(w =>
+    state.cats.includes(w.cat) &&
+    (state.only === "all" ||
+     (state.only === "ng" && marks[w.id] === "ng") ||
+     (state.only === "notok" && marks[w.id] !== "ok") ||
+     (state.only === "pick" && pick.has(w.id))));
+}
+function esc(s){ return String(s).replace(/[&<>"]/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[c])); }
+function jaHtml(w){ return esc(w.ja); }
+// 読み方は答えのヒントになるので、英語の側に付ける
+function enHtml(w){ return esc(w.en) + (w.yomi ? `<span class="yomi">読み方：${esc(w.yomi)}</span>` : ""); }
+// ===== 発音（ブラウザの読み上げ機能を使う） =====
+const CAN_SPEAK = "speechSynthesis" in window && "SpeechSynthesisUtterance" in window;
+function englishVoice(){
+  const vs = speechSynthesis.getVoices();
+  return vs.find(v => v.lang === "en-US") || vs.find(v => /^en/i.test(v.lang)) || null;
+}
+function speak(text){
+  if (!CAN_SPEAK || !text) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = "en-US"; u.rate = 0.85;
+  const v = englishVoice(); if (v) u.voice = v;
+  speechSynthesis.speak(u);
+}
+if (CAN_SPEAK) speechSynthesis.getVoices();   // 声の一覧を先に読み込んでおく
+function sayBtn(w){ return CAN_SPEAK ? `<button class="say" data-say="${esc(w.en)}" title="発音を聞く">🔊</button>` : ""; }
+// 英語が隠れている間は発音ボタンを押せないようにする（答えのヒントになるため）
+function setSpeakBtn(id, hide, shown){
+  const b = document.getElementById(id);
+  b.hidden = !CAN_SPEAK;
+  b.disabled = hide === "en" && !shown;
+}
+
+function catLabel(cats){ return cats.length === CATS.length ? "すべて" : cats.join("・"); }
+function dirLabel(hide){ return hide === "en" ? "日本語→英語" : "英語→日本語"; }
+function fmtDate(iso){
+  const d = new Date(iso), p = n => String(n).padStart(2, "0");
+  return `${d.getFullYear()}/${d.getMonth() + 1}/${d.getDate()} ${p(d.getHours())}:${p(d.getMinutes())}`;
+}
+
+function renderControls(){
+  document.querySelectorAll("[data-hide]").forEach(b => b.classList.toggle("on", b.dataset.hide === state.hide));
+  document.querySelectorAll("[data-only]").forEach(b => b.classList.toggle("on", b.dataset.only === state.only));
+  document.querySelectorAll("[data-view]").forEach(b => b.classList.toggle("on", b.dataset.view === state.view));
+  document.querySelectorAll("[data-cat]").forEach(b => b.classList.toggle("on", state.cats.includes(b.dataset.cat)));
+  const pickBtn = document.getElementById("onlypick");
+  pickBtn.hidden = !state.pickIds.length;
+  pickBtn.textContent = state.pickLabel || "テストの単語";
+  const v = state.view;
+  document.getElementById("listtools").hidden = v !== "list";
+  document.getElementById("ordertools").hidden = !(v === "list" || v === "card");
+  document.getElementById("listview").hidden = v !== "list";
+  document.getElementById("cardview").hidden = v !== "card";
+  document.getElementById("testview").hidden = v !== "test";
+  document.getElementById("recview").hidden = v !== "records";
+  const ws = current();
+  const ok = ws.filter(w => marks[w.id] === "ok").length;
+  document.getElementById("count").textContent = v === "records" ? `記録 ${records.length}回` : `${ws.length}語（覚えた ${ok}）`;
+  save("zenchishi-settings", state);
+}
+
+function renderList(){
+  const box = document.getElementById("listview");
+  const ws = current();
+  if (!ws.length){ box.innerHTML = `<div class="empty">この条件の単語はありません</div>`; return; }
+  box.innerHTML = ws.map(w => {
+    const open = revealed.has(w.id);
+    const enHidden = state.hide === "en" && !open, jaHidden = state.hide === "ja" && !open;
+    const m = marks[w.id];
+    const enCell = `<div class="cell en ${enHidden ? "hidden" : ""}" data-rev="${esc(w.id)}"><div class="enline"><span>${enHtml(w)}</span>${sayBtn(w)}</div></div>`;
+    const jaCell = `<div class="cell ja ${jaHidden ? "hidden" : ""}" data-rev="${esc(w.id)}"><span>${jaHtml(w)}</span></div>`;
+    return `<div class="item ${m === "ok" ? "isok" : m === "ng" ? "isng" : ""}">
+      <div class="no"><small>${esc(w.cat)}</small>${w.no}</div>
+      ${state.hide === "ja" ? enCell + jaCell : jaCell + enCell}
+      <div class="marks">
+        ${isPickWrong(w) ? `<span class="badge">テストで×</span>` : ""}
+        <button class="mk ng ${m === "ng" ? "on" : ""}" data-mark="ng" data-id="${esc(w.id)}">まだ</button>
+        <button class="mk ok ${m === "ok" ? "on" : ""}" data-mark="ok" data-id="${esc(w.id)}">覚えた</button>
+      </div></div>`;
+  }).join("");
+}
+
+function showQA(w, hide, qEl, aEl){
+  if (hide === "en"){ qEl.innerHTML = jaHtml(w); qEl.className = "q jaq"; aEl.innerHTML = enHtml(w); }
+  else { qEl.textContent = w.en; qEl.className = "q"; aEl.innerHTML = esc(w.ja) + (w.yomi ? `<span class="yomi">読み方：${esc(w.yomi)}</span>` : ""); }
+}
+
+function renderCard(){
+  const ws = current();
+  const q = document.getElementById("q"), a = document.getElementById("a");
+  if (!ws.length){
+    document.getElementById("prog").textContent = "";
+    q.textContent = "この条件の単語はありません"; q.className = "q jaq"; a.innerHTML = ""; a.className = "a"; return;
+  }
+  if (cardIndex >= ws.length) cardIndex = ws.length - 1;
+  if (cardIndex < 0) cardIndex = 0;
+  const w = ws[cardIndex];
+  document.getElementById("prog").innerHTML = `${cardIndex + 1} / ${ws.length}　・　${esc(w.cat)} ${w.no}番` +
+    (isPickWrong(w) ? `　<span class="badge">テストで×</span>` : "");
+  showQA(w, state.hide, q, a);
+  a.className = "a" + (cardShown ? "" : " cover");
+  document.getElementById("reveal").textContent = cardShown ? "かくす" : "答えを見る";
+  setSpeakBtn("speak", state.hide, cardShown);
+  document.getElementById("markng").classList.toggle("on", marks[w.id] === "ng");
+  document.getElementById("markok").classList.toggle("on", marks[w.id] === "ok");
+}
+
+// ===== 確認テスト =====
+function renderTest(){
+  const setup = document.getElementById("testsetup"), run = document.getElementById("testrun"), done = document.getElementById("testdone");
+  setup.hidden = !!test; run.hidden = !test || test.finished; done.hidden = !test || !test.finished;
+  if (!test){
+    const pool = seqPool(), n = pool.length;
+    document.querySelectorAll("[data-tmode]").forEach(b => b.classList.toggle("on", b.dataset.tmode === state.testMode));
+    document.getElementById("seqtools").hidden = state.testMode !== "seq";
+    document.getElementById("seqjumptools").hidden = state.testMode !== "seq";
+    const noInput = document.getElementById("seqno");
+    noInput.max = seqNoMax(pool);
+    document.getElementById("seqnohint").innerHTML = jumpMsg
+      ? `<span class="ngmsg">${esc(jumpMsg)}</span>`
+      : (state.cats.length === 1 ? `${esc(state.cats[0])}の番号（1〜${seqNoMax(pool)}）` : `選んだ単語の通し番号（1〜${n}）`);
+    document.getElementById("testmix").checked = state.testMix;
+    let next = "";
+    if (state.testMode === "seq" && n){
+      const w = pool[seqStart(pool)];
+      next = ` ／ 次は${w.cat}${w.no}番「${w.en}」から`;
+    }
+    document.getElementById("testinfo").textContent =
+      `出し方：${dirLabel(state.hide)} ／ はんい：${catLabel(state.cats)} ／ 出題できる単語：${n}語${next}`;
+    document.getElementById("teststart").disabled = !n;
+    return;
+  }
+  if (!test.finished){
+    const w = BY_ID[test.items[test.i]];
+    document.getElementById("tprog").textContent = `${test.i + 1} / ${test.items.length}問　・　○ ${test.results.filter(r => r).length}`;
+    const ta = document.getElementById("ta");
+    showQA(w, test.hide, document.getElementById("tq"), ta);
+    ta.className = "a" + (test.shown ? "" : " cover");
+    document.getElementById("treveal").textContent = test.shown ? "かくす" : "答えを見る";
+    setSpeakBtn("tspeak", test.hide, test.shown);
+    document.getElementById("tback").disabled = test.i === 0;
+    return;
+  }
+  const correct = test.results.filter(r => r).length, total = test.items.length;
+  const wrong = test.items.filter((_, i) => !test.results[i]).map(id => BY_ID[id]);
+  document.getElementById("dmeta").textContent = `${dirLabel(test.hide)} ／ ${catLabel(test.cats)}` + (test.range ? ` ／ ${test.range}` : "");
+  document.getElementById("dscore").textContent = `${correct} / ${total}（${Math.round(correct / total * 100)}%）`;
+  document.getElementById("dwrong").innerHTML = wrong.length
+    ? `<div class="progress">×だった単語</div><ul class="wronglist">${wrong.map(w => `<li><b>${esc(w.en)}</b>　${esc(w.ja)}</li>`).join("")}</ul>`
+    : `<div>全問正解！</div>`;
+  document.getElementById("tsave").disabled = test.saved;
+  document.getElementById("tsave").textContent = test.saved ? "記録しました" : "記録する";
+  document.getElementById("treview").textContent = test.saved ? "この回の単語を復習" : "記録して復習する";
+  document.getElementById("tdiscard").textContent = test.saved ? "終わる" : "記録しないで終わる";
+}
+
+function shuffled(arr){
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+// 「続きから」用：選んでいる単語を一覧の順番に並べたもの
+function seqPool(){ return current().sort((a, b) => IDX[a.id] - IDX[b.id]); }
+function seqStart(pool){ const k = pool.findIndex(w => IDX[w.id] >= state.testPos); return k < 0 ? 0 : k; }
+// 番号の入力欄：はんいが1つなら一覧と同じ番号、2つ以上なら選んだ単語の通し番号
+let jumpMsg = "";
+function seqNoMax(pool){ return state.cats.length === 1 ? RAW[state.cats[0]].length : pool.length; }
+function jumpTo(num){
+  const pool = seqPool();
+  let w = null;
+  if (Number.isInteger(num) && num >= 1){
+    if (state.cats.length === 1){
+      // しぼり込みで外れている番号のときは、その次にある単語から
+      w = pool.find(x => x.no >= num) || null;
+    } else w = pool[num - 1] || null;
+  }
+  if (!w){ jumpMsg = `その番号はありません（1〜${seqNoMax(pool)}）`; return; }
+  jumpMsg = "";
+  state.testPos = IDX[w.id];
+}
+
+function startTest(){
+  const v = document.getElementById("testnum").value;
+  let items, nextPos = null, range = "";
+  jumpMsg = "";
+  if (state.testMode === "seq"){
+    const pool = seqPool();
+    const n = v === "all" ? pool.length : Math.min(Number(v), pool.length);
+    const s = seqStart(pool);
+    // 最後まで行ったら最初に戻って続ける
+    const picked = Array.from({ length: n }, (_, k) => pool[(s + k) % pool.length]);
+    if (!picked.length) return;
+    const last = picked[picked.length - 1];
+    nextPos = IDX[last.id] + 1;
+    range = `${picked[0].cat}${picked[0].no}番 ${picked[0].en} ～ ${last.cat}${last.no}番 ${last.en}`;
+    items = (state.testMix ? shuffled(picked) : picked).map(w => w.id);
+  } else {
+    const pool = shuffled(current());
+    items = (v === "all" ? pool : pool.slice(0, Number(v))).map(w => w.id);
+    if (!items.length) return;
+  }
+  test = { items, i: 0, shown: false, results: [], hide: state.hide, cats: state.cats.slice(),
+           mode: state.testMode, nextPos, range, finished: false, saved: false };
+}
+function judge(ok){
+  if (!test || test.finished) return;
+  test.results[test.i] = ok;
+  test.shown = false;
+  if (test.i + 1 >= test.items.length) test.finished = true; else test.i++;
+}
+function saveTest(){
+  const correct = test.results.filter(r => r).length;
+  records.unshift({
+    id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+    date: new Date().toISOString(), hide: test.hide, cats: test.cats,
+    total: test.items.length, correct, mode: test.mode, range: test.range, items: test.items,
+    wrong: test.items.filter((_, i) => !test.results[i])
+  });
+  save("zenchishi-records", records);
+  // 記録したときだけ「続きから」の位置を進める
+  if (test.mode === "seq") state.testPos = test.nextPos >= WORDS.length ? 0 : test.nextPos;
+  test.saved = true;
+}
+
+// ===== テスト記録 =====
+function renderRecords(){
+  const box = document.getElementById("reclist");
+  const n = records.length;
+  const avg = n ? Math.round(records.reduce((s, r) => s + r.correct / r.total, 0) / n * 100) : 0;
+  const last = n ? Math.round(records[0].correct / records[0].total * 100) : 0;
+  const allWrong = new Set(records.flatMap(r => r.wrong));
+  document.getElementById("stats").innerHTML = `
+    <div><b>${n}回</b>テストした回数</div>
+    <div><b>${n ? avg + "%" : "-"}</b>平均の正答率</div>
+    <div><b>${n ? last + "%" : "-"}</b>前回の正答率</div>
+    <div><b>${allWrong.size}語</b>これまでに×だった単語</div>`;
+  document.getElementById("practiceallwrong").disabled = !allWrong.size;
+  if (!n){ box.innerHTML = `<div class="empty">まだ記録がありません。「確認テスト」から始めましょう。</div>`; return; }
+  box.innerHTML = records.map(r => {
+    const pct = Math.round(r.correct / r.total * 100);
+    const wrong = r.wrong.map(id => BY_ID[id]).filter(Boolean);
+    return `<div class="rec">
+      <div class="rechead">
+        <span class="recdate">${esc(fmtDate(r.date))}</span>
+        <span class="recmeta">${esc(dirLabel(r.hide))} ／ ${esc(catLabel(r.cats))}${r.range ? " ／ " + esc(r.range) : ""}</span>
+        <span class="recscore">${r.correct} / ${r.total}（${pct}%）</span>
+      </div>
+      <div class="bar"><span style="width:${pct}%"></span></div>
+      <div class="recwrong">${wrong.length
+        ? "×：" + wrong.map(w => `<span title="${esc(w.ja)}"><b>${esc(w.en)}</b>${esc(w.ja)}</span>`).join("　")
+        : "全問正解"}</div>
+      <div class="recbtns">
+        ${r.items ? `<button data-recreview="${esc(r.id)}">この回の単語を復習</button>` : ""}
+        ${wrong.length ? `<button data-recpractice="${esc(r.id)}">この回の×を練習</button>` : ""}
+        <button class="del" data-recdel="${esc(r.id)}">この記録を消す</button>
+      </div></div>`;
+  }).join("");
+}
+
+// 指定した単語だけにしぼって練習する（wrong の単語には「テストで×」の印が付く）
+function review(ids, wrong, label){
+  state.pickIds = [...new Set(ids)];
+  state.pickWrong = [...new Set(wrong)];
+  state.pickLabel = label;
+  state.only = "pick"; state.cats = CATS.slice(); state.view = "list";
+  revealed.clear(); resetCard();
+}
+function isPickWrong(w){ return state.only === "pick" && state.pickWrong.includes(w.id); }
+
+function exportRecords(){
+  const d = new Date(), p = n => String(n).padStart(2, "0");
+  const blob = new Blob([JSON.stringify({ app: "zenchishi", version: 1, records, marks }, null, 1)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `zenchishi-kiroku-${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}.json`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  document.getElementById("recmsg").textContent = "書き出しました（ダウンロードフォルダを見てください）";
+}
+function importRecords(file){
+  const msg = document.getElementById("recmsg");
+  file.text().then(txt => {
+    const data = JSON.parse(txt);
+    if (data.app !== "zenchishi" || !Array.isArray(data.records)) throw new Error();
+    const have = new Set(records.map(r => r.id));
+    const add = data.records.filter(r => r && r.id && !have.has(r.id) && r.total);
+    records = records.concat(add).sort((x, y) => y.date.localeCompare(x.date));
+    save("zenchishi-records", records);
+    if (data.marks && !Object.keys(marks).length){ marks = data.marks; save("zenchishi-marks", marks); }
+    msg.textContent = `${add.length}件の記録を読み込みました`;
+    render();
+  }).catch(() => { msg.textContent = "読み込めませんでした。書き出したファイルを選んでください"; });
+}
+
+function render(){
+  renderControls();
+  ({ list: renderList, card: renderCard, test: renderTest, records: renderRecords })[state.view]();
+}
+
+function setMark(id, val){
+  if (marks[id] === val) delete marks[id]; else marks[id] = val;
+  save("zenchishi-marks", marks);
+}
+function shuffle(){
+  order = WORDS.map((_, i) => i);
+  for (let i = order.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
+}
+function resetCard(){ cardIndex = 0; cardShown = false; }
+
+// はんいボタン
+document.getElementById("cats").innerHTML =
+  `<button class="chip" data-allcats>すべて</button>` +
+  CATS.map(c => `<button class="chip" data-cat="${c}">${c}（${RAW[c].length}）</button>`).join("");
+
+document.addEventListener("click", e => {
+  const t = e.target.closest("button,[data-rev],.a");
+  if (!t) return;
+  // 発音ボタンは画面を描き直さずに読み上げるだけ
+  if (t.dataset.say){ speak(t.dataset.say); return; }
+  if (t.id === "speak"){ const w = current()[cardIndex]; if (w) speak(w.en); return; }
+  if (t.id === "tspeak"){ if (test && !test.finished) speak(BY_ID[test.items[test.i]].en); return; }
+  if (test && !test.finished && t.closest(".panel") && t.closest("main > .panel")){
+    // テスト中に上の設定を変えると出題が崩れるので、先にやめるか確認する
+    if (!confirm("テストの途中です。やめて設定を変えますか？")) return;
+    test = null;
+  }
+  if (t.id !== "seqjump") jumpMsg = "";   // 「その番号はありません」は次の操作で消す
+  if (t.dataset.hide){ state.hide = t.dataset.hide; revealed.clear(); cardShown = false; }
+  else if (t.dataset.only){ state.only = t.dataset.only; resetCard(); }
+  else if (t.dataset.view){ state.view = t.dataset.view; cardShown = false; if (test && test.finished) test = null; }
+  else if (t.hasAttribute("data-allcats")){ state.cats = state.cats.length === CATS.length ? [] : CATS.slice(); resetCard(); }
+  else if (t.dataset.cat){
+    const c = t.dataset.cat;
+    // 1つだけ選びたいことが多いので、全部選択中に押したらその1つだけにする
+    if (state.cats.length === CATS.length) state.cats = [c];
+    else state.cats = state.cats.includes(c) ? state.cats.filter(x => x !== c) : [...state.cats, c];
+    resetCard();
+  }
+  else if (t.dataset.rev){ const id = t.dataset.rev; revealed.has(id) ? revealed.delete(id) : revealed.add(id); }
+  else if (t.dataset.mark){ setMark(t.dataset.id, t.dataset.mark); }
+  else if (t.id === "shuffle"){ shuffle(); state.shuffled = true; resetCard(); }
+  else if (t.id === "order"){ order = WORDS.map((_, i) => i); state.shuffled = false; resetCard(); }
+  else if (t.id === "showall"){ current().forEach(w => revealed.add(w.id)); }
+  else if (t.id === "hideall"){ revealed.clear(); }
+  else if (t.id === "resetmarks"){ if (confirm("「覚えた／まだ」の印をすべて消しますか？")){ marks = {}; save("zenchishi-marks", marks); } }
+  else if (t.id === "reveal" || t.id === "a"){ cardShown = !cardShown; }
+  else if (t.id === "next"){ cardIndex++; cardShown = false; if (cardIndex >= current().length) cardIndex = 0; }
+  else if (t.id === "prev"){ cardIndex--; cardShown = false; if (cardIndex < 0) cardIndex = Math.max(current().length - 1, 0); }
+  else if (t.id === "markng" || t.id === "markok"){
+    const w = current()[cardIndex];
+    if (w){
+      const before = current().length;
+      setMark(w.id, t.id === "markok" ? "ok" : "ng");
+      // しぼり込み中で単語がリストから外れたら、同じ位置の次の単語を表示する
+      if (current().length < before) cardShown = false;
+    }
+  }
+  else if (t.id === "teststart"){ startTest(); }
+  else if (t.id === "treveal" || t.id === "ta"){ test.shown = !test.shown; }
+  else if (t.id === "tok" || t.id === "tng"){ judge(t.id === "tok"); }
+  else if (t.id === "tback"){ if (test.i > 0){ test.i--; test.shown = false; } }
+  else if (t.id === "tquit"){ if (!confirm("テストをやめますか？（記録されません）")) return; test = null; }
+  else if (t.id === "tsave"){ saveTest(); }
+  else if (t.id === "treview"){
+    if (!test.saved) saveTest();
+    review(test.items, test.items.filter((_, i) => !test.results[i]), "この回の単語");
+    test = null;
+  }
+  else if (t.dataset.tmode){ state.testMode = t.dataset.tmode; }
+  else if (t.id === "seqreset"){ state.testPos = 0; jumpMsg = ""; }
+  else if (t.id === "seqjump"){ jumpTo(Number(document.getElementById("seqno").value)); }
+  else if (t.id === "tdiscard"){ test = null; }
+  else if (t.dataset.recdel){
+    if (!confirm("この記録を消しますか？元に戻せません。")) return;
+    records = records.filter(r => r.id !== t.dataset.recdel); save("zenchishi-records", records);
+  }
+  else if (t.dataset.recreview){
+    const r = records.find(x => x.id === t.dataset.recreview);
+    if (r) review(r.items, r.wrong, `${fmtDate(r.date).split(" ")[0]}の単語`);
+  }
+  else if (t.dataset.recpractice){
+    const r = records.find(x => x.id === t.dataset.recpractice);
+    if (r) review(r.wrong, r.wrong, `${fmtDate(r.date).split(" ")[0]}の×`);
+  }
+  else if (t.id === "practiceallwrong"){ const all = records.flatMap(r => r.wrong); review(all, all, "これまでの×"); }
+  else if (t.id === "exportrec"){ exportRecords(); return; }
+  else if (t.id === "importrec"){ document.getElementById("importfile").click(); return; }
+  else return;
+  render();
+});
+
+document.getElementById("testmix").addEventListener("change", e => { state.testMix = e.target.checked; save("zenchishi-settings", state); });
+// 番号を入れて Enter でも「この番号から」と同じにする
+document.getElementById("seqno").addEventListener("keydown", e => {
+  if (e.key === "Enter"){ e.preventDefault(); document.getElementById("seqjump").click(); }
+});
+
+document.getElementById("importfile").addEventListener("change", e => {
+  const f = e.target.files[0];
+  if (f) importRecords(f);
+  e.target.value = "";
+});
+
+document.addEventListener("keydown", e => {
+  if (e.target instanceof Element && e.target.matches("input,select,textarea")) return;
+  let map = null;
+  if (state.view === "card") map = { " ":"reveal", ArrowRight:"next", ArrowLeft:"prev", "1":"markng", "2":"markok", s:"speak", S:"speak" };
+  if (state.view === "test" && test && !test.finished)
+    map = { " ":"treveal", "1":"tng", x:"tng", X:"tng", "2":"tok", o:"tok", O:"tok", Backspace:"tback", s:"tspeak", S:"tspeak" };
+  if (map && map[e.key]){
+    e.preventDefault();
+    const b = document.getElementById(map[e.key]);
+    if (!b.disabled && !b.hidden) b.click();
+  }
+});
+
+if (state.shuffled) shuffle();
+if (state.only === "wrong") state.only = "all";   // 前の版の設定が残っていた場合
+delete state.wrongIds;
+render();
+</script>
+</body>
+</html>
